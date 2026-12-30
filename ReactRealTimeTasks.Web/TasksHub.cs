@@ -29,33 +29,33 @@ namespace ReactRealTimeTasks.Web
             Clients.Caller.SendAsync("currentTasks", repo.GetTaskItems());
         }
 
-        public void ReserveTask(ReserveTaskViewModel viewModel)
+        public void ReserveTask(int taskId)
         {
             var repo = new TaskItemRepository(_connectionString);
 
-            var task = repo.GetTaskById(viewModel.TaskId); ;
+            var task = repo.GetTaskById(taskId); ;
             if (task == null || task.HandledBy != null)
             {
                 return;
             }
 
             var user = GetCurrentUser();
-            repo.ReserveTask(viewModel.TaskId, user.Id);
+            repo.ReserveTask(taskId, user.Id);
             Clients.All.SendAsync("currentTasks", repo.GetTaskItems());
         }
 
-        public void CompleteTask(CompleteTaskViewModel viewModel)
+        public void CompleteTask(int taskId)
         {
             var repo = new TaskItemRepository(_connectionString);
             var user = GetCurrentUser();
-            var task = repo.GetTaskById(viewModel.TaskId); ;
+            var task = repo.GetTaskById(taskId); ;
 
             if (task.HandledBy != user.Id)
             {
                 return;
             }
 
-            repo.CompleteTask(viewModel.TaskId);
+            repo.CompleteTask(taskId);
             Clients.All.SendAsync("currentTasks", repo.GetTaskItems());
         }
 
