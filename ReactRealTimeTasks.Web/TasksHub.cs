@@ -1,9 +1,11 @@
-﻿using Microsoft.AspNetCore.SignalR;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.SignalR;
 using ReactRealTimeTasks.Data;
 using ReactRealTimeTasks.Web.Models;
 
 namespace ReactRealTimeTasks.Web
 {
+    [Authorize]
     public class TasksHub : Hub
     {
         private readonly string _connectionString;
