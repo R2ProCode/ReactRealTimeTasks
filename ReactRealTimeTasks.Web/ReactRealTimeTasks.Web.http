@@ -1,0 +1,6 @@
+@ReactRealTimeTasks.Web_HostAddress = http://localhost:5269
+
+GET {{ReactRealTimeTasks.Web_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
